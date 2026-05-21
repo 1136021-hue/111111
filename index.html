@@ -3,168 +3,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    
+    <title>網頁經典五子棋</title>
     <style>
-        /* 核心變數定義 */
         :root {
-            --primary-black: #000000;
-            --bg-light: #ffffff;
-            --bg-accent: #f8f9fa;
-            --text-secondary: #666666;
-            --border-color: #eeeeee;
-            --font-main: 'Noto Serif TC', serif;
+            --bg-color: #f0f2f5;
+            --board-color: #e6b37e;
+            --text-color: #333;
         }
 
         body {
-            font-family: var(--font-main);
-            background-color: var(--bg-light);
-            color: var(--primary-black);
-            line-height: 1.8;
-            letter-spacing: 0.05rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
         }
 
-        /* 導覽列：隨捲動消失 (預設靜態) */
-        .navbar {
-            background-color: rgba(255, 255, 255, 0.95);
-            border-bottom: 1px solid var(--border-color);
-            transition: transform 0.3s ease;
+        h1 {
+            margin-bottom: 10px;
+            color: #2c3e50;
         }
 
-        /* 標題與視覺優化 */
-        h1, h2, h3 {
-            font-weight: 700;
-            color: var(--primary-black);
+        #status {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
-        .section-title {
-            margin-top: 100px;
-            margin-bottom: 50px;
-            text-align: center;
-        }
+        .status-black { color: #000; border-left: 5px solid #000; }
+        .status-white { color: #666; border-left: 5px solid #ccc; }
 
-        /* 圖片網格系統 */
-        .gallery-item {
-            margin-bottom: 30px;
-        }
-
-        .img-wrapper {
-            position: relative;
+        #board-container {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
             overflow: hidden;
-            background-color: var(--bg-accent);
-            border: 1px solid var(--border-color);
-            /* 強制 4:3 比例 */
-            aspect-ratio: 4 / 3;
+            background-color: var(--board-color);
         }
 
-        .gallery-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* 關鍵：裁切比例控制 */
-            transition: opacity 0.4s ease;
+        canvas {
+            display: block;
+            cursor: pointer;
         }
 
-        .gallery-img:hover {
-            opacity: 0.8;
-        }
-
-        /* UI 裝飾色與按鈕 */
-        .btn-custom {
-            background-color: var(--primary-black);
+        .btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: bold;
             color: white;
-            border-radius: 0;
-            padding: 12px 30px;
-            font-size: 0.9rem;
-            border: 1px solid var(--primary-black);
-            transition: all 0.3s ease;
+            background-color: #3498db;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .btn-custom:hover {
-            background-color: transparent;
-            color: var(--primary-black);
+        .btn:hover {
+            background-color: #2980b9;
         }
 
-        footer {
-            margin-top: 80px;
-            padding: 50px 0;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        /* 響應式微調 */
-        @media (max-width: 768px) {
-            .section-title { margin-top: 60px; }
+        .btn:active {
+            transform: scale(0.98);
         }
     </style>
 </head>
 <body>
 
-    <nav id="navbar" class="navbar navbar-expand-lg sticky-top">
-        <div class="container">
-            <a class="navbar-brand text-black fw-bold" href="#">1</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="#">WORKS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">CONTACT</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container">
-        <header class="section-title">
-            <h1 class="display-4">Portfolio</h1>
-            <p class="text-muted">以極簡之眼，捕捉純粹的瞬間</p>
-        </header>
-
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo01.jpg" alt="Photo 1" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo02.jpg" alt="Photo 2" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo03.jpg" alt="Photo 3" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo04.jpg" alt="Photo 4" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo05.jpg" alt="Photo 5" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo06.jpg" alt="Photo 6" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo07.jpg" alt="Photo 7" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo08.jpg" alt="Photo 8" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo09.jpg" alt="Photo 9" class="gallery-img"></div></div>
-            <div class="col-md-6 col-lg-4 gallery-item"><div class="img-wrapper"><img src="images/photo10.jpg" alt="Photo 10" class="gallery-img"></div></div>
-        </div>
-
-        <div class="text-center mt-5">
-            <button class="btn btn-custom">VIEW MORE</button>
-        </div>
-    </main>
-
-    <footer class="text-center">
-        <div class="container">
-            <p>&copy; 2024 All Rights Reserved. Designed by Minimalist 1.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <h1>五子棋 Gomoku</h1>
+    <div id="status" class="status-black">輪到：黑子 (先手)</div>
     
-    <script>
-        let lastScrollTop = 0;
-        const navbar = document.getElementById('navbar');
+    <div id="board-container">
+        <canvas id="chessBoard" width="600" height="600"></canvas>
+    </div>
 
-        window.addEventListener('scroll', function() {
-            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            if (scrollTop > lastScrollTop) {
-                // 向下捲動：隱藏
-                navbar.style.transform = 'translateY(-100%)';
-            } else {
-                // 向上捲動：顯示
-                navbar.style.transform = 'translateY(0)';
+    <button class="btn" onclick="resetGame()">重新開始</button>
+
+    <script>
+        const canvas = document.getElementById('chessBoard');
+        const ctx = canvas.getContext('2d');
+        const statusDiv = document.getElementById('status');
+
+        // 遊戲參數設定
+        const gridSize = 15; // 15x15 的棋盤
+        const padding = 30;  // 棋盤邊距
+        const cellSize = (canvas.width - padding * 2) / (gridSize - 1);
+        const pieceRadius = cellSize * 0.45;
+
+        let board = [];      // 記錄棋盤狀態 (0:空, 1:黑, 2:白)
+        let isBlackTurn = true; // 是否輪到黑棋
+        let gameOver = false;
+
+        // 初始化遊戲
+        function initGame() {
+            board = Array(gridSize).fill(null).map(() => Array(gridSize).fill(0));
+            isBlackTurn = true;
+            gameOver = false;
+            updateStatus();
+            drawBoard();
+        }
+
+        // 繪製棋盤
+        function drawBoard() {
+            // 清空畫布並填滿棋盤底色
+            ctx.fillStyle = '#e6b37e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 繪製網格線
+            ctx.strokeStyle = '#8b5a2b';
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i < gridSize; i++) {
+                // 橫線
+                ctx.beginPath();
+                ctx.moveTo(padding, padding + i * cellSize);
+                ctx.lineTo(canvas.width - padding, padding + i * cellSize);
+                ctx.stroke();
+
+                // 直線
+                ctx.beginPath();
+                ctx.moveTo(padding + i * cellSize, padding);
+                ctx.lineTo(padding + i * cellSize, canvas.height - padding);
+                ctx.stroke();
             }
-            lastScrollTop = scrollTop;
+
+            // 繪製星位 (天元與四個棋盤星位)
+            const stars = [3, 7, 11];
+            ctx.fillStyle = '#8b5a2b';
+            for (let r of stars) {
+                for (let c of stars) {
+                    ctx.beginPath();
+                    ctx.arc(padding + c * cellSize, padding + r * cellSize, 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+            }
+
+            // 重新繪製現有的所有棋子
+            for (let row = 0; row < gridSize; row++) {
+                for (let col = 0; col < gridSize; col++) {
+                    if (board[row][col] !== 0) {
+                        drawPiece(row, col, board[row][col]);
+                    }
+                }
+            }
+        }
+
+        // 繪製單個棋子 (帶有漸層立體感)
+        function drawPiece(row, col, type) {
+            const x = padding + col * cellSize;
+            const y = padding + row * cellSize;
+            
+            ctx.beginPath();
+            ctx.arc(x, y, pieceRadius, 0, 2 * Math.PI);
+
+            // 建立漸層色達到立體效果
+            const gradient = ctx.createRadialGradient(x - pieceRadius*0.3, y - pieceRadius*0.3, pieceRadius*0.1, x, y, pieceRadius);
+            
+            if (type === 1) { // 黑子
+                gradient.addColorStop(0, '#666');
+                gradient.addColorStop(1, '#000');
+            } else if (type === 2) { // 白子
+                gradient.addColorStop(0, '#fff');
+                gradient.addColorStop(0.6, '#f0f0f0');
+                gradient.addColorStop(1, '#bbb');
+            }
+
+            ctx.fillStyle = gradient;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = 4;
+            ctx.shadowOffsetX = 2;
+            ctx.shadowOffsetY = 2;
+            ctx.fill();
+            
+            // 重設陰影，避免影響後續繪製
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+        }
+
+        // 更新狀態欄文字
+        function updateStatus() {
+            if (gameOver) return;
+            if (isBlackTurn) {
+                statusDiv.innerText = "輪到：黑子 (先手)";
+                statusDiv.className = "status-black";
+            } else {
+                statusDiv.innerText = "輪到：白子";
+                statusDiv.className = "status-white";
+            }
+        }
+
+        // 點擊棋盤落子事件
+        canvas.addEventListener('click', function(e) {
+            if (gameOver) return;
+
+            // 獲取點擊相對於 canvas 的座標
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            // 計算最接近的交叉點網格索引
+            const col = Math.round((mouseX - padding) / cellSize);
+            const row = Math.round((mouseY - padding) / cellSize);
+
+            // 確保點擊範圍在棋盤內
+            if (row >= 0 && row < gridSize && col >= 0 && col < gridSize) {
+                // 檢查該位置是否已經有棋子
+                if (board[row][col] === 0) {
+                    const currentPiece = isBlackTurn ? 1 : 2;
+                    board[row][col] = currentPiece;
+                    
+                    drawPiece(row, col, currentPiece);
+
+                    // 檢查是否獲勝
+                    if (checkWin(row, col, currentPiece)) {
+                        gameOver = true;
+                        statusDiv.innerText = `遊戲結束！${currentPiece === 1 ? '黑子' : '白子'} 獲勝！ 🎉`;
+                        statusDiv.style.color = "#e74c3c";
+                        return;
+                    }
+
+                    // 切換玩家
+                    isBlackTurn = !isBlackTurn;
+                    updateStatus();
+                }
+            }
         });
+
+        // 核心邏輯：判斷五子連珠
+        function checkWin(row, col, type) {
+            // 四個方向：橫、豎、東北斜、東南斜
+            const directions = [
+                [0, 1],   // 水平
+                [1, 0],   // 垂直
+                [1, 1],   // 東南對角線
+                [-1, 1]   // 東北對角線
+            ];
+
+            for (let [dr, dc] of directions) {
+                let count = 1;
+
+                // 正方向延伸
+                let r = row + dr;
+                let c = col + dc;
+                while (r >= 0 && r < gridSize && c >= 0 && c < gridSize && board[r][c] === type) {
+                    count++;
+                    r += dr;
+                    c += dc;
+                }
+
+                // 反方向延伸
+                r = row - dr;
+                c = col - dc;
+                while (r >= 0 && r < gridSize && c >= 0 && c < gridSize && board[r][c] === type) {
+                    count++;
+                    r -= dr;
+                    c -= dc;
+                }
+
+                // 只要有任一方向達到或超過 5 子即獲勝
+                if (count >= 5) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // 重置遊戲按鈕
+        function resetGame() {
+            initGame();
+        }
+
+        // 網頁載入時初始化
+        initGame();
     </script>
 </body>
 </html>
